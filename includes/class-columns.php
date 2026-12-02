@@ -117,6 +117,13 @@ class Columns {
             true
         );
 
+        // Current note/action so Quick Edit can pre-fill (and therefore keep) them.
+        $expiry_note   = get_post_meta( $post_id, 'woo_expiry_note', true );
+        $expiry_action = get_post_meta( $post_id, 'woo_expiry_action', true );
+
+        $data_attrs = ' data-expnote="' . esc_attr( $expiry_note ) . '"'
+                    . ' data-expaction="' . esc_attr( $expiry_action ) . '"';
+
         if ( $expiry_date ) {
 
             $formatted = wp_date(
@@ -126,7 +133,7 @@ class Columns {
 
             $output .= '<div>
                 <span id="expid-' . esc_attr( $post_id ) . '"
-                      data-expdate="' . esc_attr( $expiry_date ) . '">
+                      data-expdate="' . esc_attr( $expiry_date ) . '"' . $data_attrs . '>
                     ' . esc_html( $formatted ) . '
                 </span>
                 ' . $this->days_left_badge( $expiry_date ) . '
@@ -136,6 +143,7 @@ class Columns {
 
             $output .= '<div>
                 <span id="expid-' . esc_attr( $post_id ) . '"
+                      data-expdate=""' . $data_attrs . '
                       title="' . esc_attr__( 'No Date Set', 'product-expiry-for-woocommerce' ) . '"
                       class="dashicons dashicons-warning">
                 </span>
@@ -311,10 +319,14 @@ class Columns {
                     var post_id = $(this).closest('tr').attr('id');
                     post_id = post_id.replace('post-', '');
 
-                    var custom_field = $('#expid-' + post_id).data('expdate');
+                    var \$src = $('#expid-' + post_id);
+                    var row  = '.inline-edit-row';
 
-                    $('input[name=\"woo_expiry_date\"]', '.inline-edit-row')
-                        .val(custom_field);
+                    // Pre-fill all expiry fields with current values so a
+                    // Quick Edit save keeps them instead of resetting to blank.
+                    $('input[name=\"woo_expiry_date\"]', row).val(\$src.data('expdate') || '');
+                    $('input[name=\"woo_expiry_note\"]', row).val(\$src.data('expnote') || '');
+                    $('select[name=\"woo_expiry_action\"]', row).val((\$src.data('expaction') || '').toString());
                 });
 
             });
