@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.2
 Requires Plugins: woocommerce
-Stable tag: 3.5.2
+Stable tag: 3.5.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,10 @@ The plugin removes its options and scheduled events on uninstall, so you are not
 5. Expiry date inside an order email
 
 == Changelog ==
+
+= 3.5.3 =
+
+* Improvement (WPML): Expiry date/time/action are copied across languages (always identical) and the internal expiry flag is now ignored by WPML, so updating an expiry no longer asks to update translations or shows the "WPML changed values to match originals" notice. The optional Expiry Note is no longer forced to be translatable — set it to Copy or Translate yourself under WPML > Settings > Custom Fields Translation if you use it.
 
 = 3.5.2 =
 
