@@ -1,10 +1,22 @@
 <wpml-config>
     <custom-fields>
-        <!-- Expiry data is identical in every language: copy across translations. -->
+        <!-- Expiry data is identical in every language: copy across translations.
+             Copied fields never need translating, so updating them does not flag
+             the product's translations as "needs update". -->
         <custom-field action="copy">woo_expiry_date</custom-field>
         <custom-field action="copy">woo_expiry_time</custom-field>
         <custom-field action="copy">woo_expiry_action</custom-field>
-        <!-- The note is display text, so let it be translated per language. -->
-        <custom-field action="translate">woo_expiry_note</custom-field>
+        <custom-field action="copy">woo_expiry_reduce_qty</custom-field>
+
+        <!-- Internal bookkeeping flag written by the plugin on every expiry
+             change. Tell WPML to leave it alone (ignore) so it stops re-syncing
+             it to translations and showing a notice on each update. -->
+        <custom-field action="ignore">woo_expiry_expired_flag</custom-field>
+
+        <!-- Note: the optional "Expiry Note" is intentionally NOT declared here,
+             so WPML does not force it to be translatable (which made every save
+             ask to update translations). Store owners who want a per-language
+             note can set woo_expiry_note to "Translate", or "Copy" to keep it
+             identical, under WPML > Settings > Custom Fields Translation. -->
     </custom-fields>
 </wpml-config>
